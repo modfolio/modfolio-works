@@ -1,4 +1,6 @@
 ---
+import { fontPreloads, fontsCssHref } from "../fonts-href";
+
 interface Props {
 	title: string;
 	description?: string;
@@ -11,9 +13,13 @@ const canonicalUrl = new URL(Astro.url.pathname, "https://campus.modfolio.io");
 
 <html lang="ko">
 <head>
-		<!-- v4 type — self-host. @font-face 는 fonts.css(생성물,
-		     modfolio-fonts/scripts/webfont.mjs). -->
-		<link rel="stylesheet" href="/fonts.css" />
+		<!-- v4 type — self-host. @font-face 는 해시 이름 CSS(생성물, `bun run fonts`
+		     = @modfolio/fonts). 프리렌더 페이지가 없어 페이지 서브셋 없이 해시만 쓴다
+		     — 사용자·앱 이름처럼 서버가 그리는 글자는 청크가 받는다. -->
+		{fontPreloads.map((href) => (
+			<link rel="preload" as="font" type="font/woff2" href={href} crossorigin />
+		))}
+		<link rel="stylesheet" href={fontsCssHref} />
 
 	<meta charset="utf-8" />
 	<meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -22,10 +28,8 @@ const canonicalUrl = new URL(Astro.url.pathname, "https://campus.modfolio.io");
 	<link rel="canonical" href={canonicalUrl.href} />
 	<meta name="theme-color" content="#0F0F17" />
 
-	<!-- Fonts: Adobe Fonts (Master Kit) + Pretendard -->
-	<link rel="preconnect" href="https://use.typekit.net" crossorigin />
-	<link rel="stylesheet" href="https://use.typekit.net/fmh4fod.css" />
-	<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" />
+	<!-- 외부 폰트 로더 없음: Adobe kit fmh4fod 와 jsdelivr 'Pretendard Variable' 은 토큰
+	     스택(Gambetta · Satoshi · Freesent · Pretendard)이 부르지 않는 가족이었다. -->
 
 	<!-- Cascade Layers -->
 	<style is:inline>@layer reset, base, tokens, components, utilities;</style>

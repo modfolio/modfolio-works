@@ -32,6 +32,8 @@
 			"!.claude/harness-feedback",
 			"!.claude/harness-state.json",
 			"!**/fonts.css",
+			"!**/fonts-href.ts",
+			"!**/.fonts",
 			"!**/coverage",
 			"!.claude/gate-receipt.json",
 			"!.claude/gate-timings.json"

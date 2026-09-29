@@ -3,8 +3,9 @@
 	"type": "module",
 	"scripts": {
 		"dev": "athsra run modfolio-works -- astro dev",
-		"build": "astro build",
-		"deploy": "astro build && wrangler deploy",
+		"build": "astro build && bun scripts/early-hints.ts",
+		"fonts": "modfolio-fonts webfont public B --repo modfolio-works --extra Gambetta --hash --site dist --module src/fonts-href.ts --headers public/_headers --no-stable-css --manifest .fonts/fonts-manifest.json",
+		"deploy": "bun run build && wrangler deploy",
 		"preview:worker": "wrangler dev",
 		"preview": "athsra run modfolio-works -- astro preview",
 		"typecheck": "astro check"
@@ -14,6 +15,8 @@
 	},
 	"devDependencies": {
 		"@astrojs/check": "^0.9.10",
+		"@modfolio/fonts": "^0.1.0",
+		"@types/bun": "^1.4.2",
 		"typescript": "^6.0.3"
 	}
 }

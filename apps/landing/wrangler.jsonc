@@ -17,9 +17,10 @@
 		// not exist and let search engines index them.
 		"not_found_handling": "404-page"
 	},
-	"placement": {
-		"mode": "smart"
-	},
+	// No `placement`: this Worker has no `main` — every request is answered by
+	// Static Assets at the edge, so there is no Worker code to place. Smart
+	// placement was declared here but the API reported no placement at all
+	// (2026-09-30), i.e. it did nothing but suggest otherwise.
 	// Custom Domain pinned in config rather than left to the dashboard: a later
 	// `wrangler deploy` that does not see the route declared here will warn that
 	// it is overriding the remote configuration, and the fleet has had a route

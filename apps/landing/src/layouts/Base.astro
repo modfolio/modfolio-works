@@ -1,5 +1,6 @@
 ---
 import Nav from "../components/Nav.astro";
+import { fontPreloads, fontsCssHref } from "../fonts-href";
 
 interface Props {
 	title: string;
@@ -15,10 +16,13 @@ const canonicalUrl = new URL(Astro.url.pathname, "https://works.modfolio.io");
 
 <html lang="ko">
 <head>
-		<!-- v4 type — self-host. @font-face 는 fonts.css(생성물,
-		     modfolio-fonts/scripts/webfont.mjs). 종전 토큰은 Adobe Typekit 얼굴을
-		     이름 짓고 있었다 — kit 없이 이름만 있으면 조용히 시스템 폰트로 떨어진다. -->
-		<link rel="stylesheet" href="/fonts.css" />
+		<!-- v4 type — self-host. @font-face 는 해시 이름 CSS(생성물, `bun run fonts`
+		     = @modfolio/fonts · 페이지 서브셋). 이름이 내용을 따라가므로 _headers 가
+		     immutable 을 준다. preload 는 첫 화면이 반드시 받는 얼굴만(로마자 + 한글 핵심). -->
+		{fontPreloads.map((href) => (
+			<link rel="preload" as="font" type="font/woff2" href={href} crossorigin />
+		))}
+		<link rel="stylesheet" href={fontsCssHref} />
 
 	<meta charset="utf-8" />
 	<meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -36,10 +40,11 @@ const canonicalUrl = new URL(Astro.url.pathname, "https://works.modfolio.io");
 	<meta property="og:description" content={description} />
 	<meta property="og:url" content={canonicalUrl.href} />
 
-	<!-- Fonts: Adobe Fonts (Master Kit) + Pretendard -->
-	<link rel="preconnect" href="https://use.typekit.net" crossorigin />
-	<link rel="stylesheet" href="https://use.typekit.net/fmh4fod.css" />
-	<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" />
+	<!-- 외부 폰트 로더 없음: Adobe kit fmh4fod 의 가족(din-2014 · garamond-premier-pro ·
+	     neue-haas-grotesk-display · pretendard · sandoll-jebi2 · source-code-pro)과
+	     jsdelivr 의 'Pretendard Variable' 은 토큰 스택(Gambetta · Satoshi · Freesent ·
+	     Pretendard)이 부르지 않는 이름이었다 — 렌더를 막는 교차 origin CSS 2개였을 뿐이다.
+	     'pretendard'(kit)는 이름이 겹치지만 자체 Pretendard 가 같은 자리를 받는다. -->
 
 	<!-- Cascade Layers -->
 	<style is:inline>@layer reset, base, tokens, components, utilities;</style>

@@ -171,12 +171,12 @@ const menuCategories = [
 				</button>
 
 				<a
-					href="/contact"
+					href="/contact/"
 					class:list={[
 						"nav-link",
 						(currentPath === "/contact" || currentPath.startsWith("/contact/")) && "nav-link--active",
 					]}
-					aria-current={currentPath === "/contact" ? "page" : undefined}
+					aria-current={currentPath === "/contact/" || currentPath === "/contact" ? "page" : undefined}
 				>
 					Contact
 				</a>
@@ -224,12 +224,12 @@ const menuCategories = [
 			<div class="nav-drawer__divider"></div>
 
 			<a
-				href="/contact"
+				href="/contact/"
 				class:list={[
 					"nav-drawer__link",
 					(currentPath === "/contact" || currentPath.startsWith("/contact/")) && "nav-drawer__link--active",
 				]}
-				aria-current={currentPath === "/contact" ? "page" : undefined}
+				aria-current={currentPath === "/contact/" || currentPath === "/contact" ? "page" : undefined}
 			>
 				Contact
 			</a>

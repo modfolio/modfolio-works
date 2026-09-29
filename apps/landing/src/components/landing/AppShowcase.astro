@@ -15,7 +15,7 @@ const { apps } = Astro.props;
 		<div class="showcase-grid">
 			{apps.map((app, i) => (
 				<a
-					href={`/apps/${app.id}`}
+					href={`/apps/${app.id}/`}
 					class:list={[
 						"showcase-card",
 						{ "showcase-card--offset": i === 1 },

@@ -1,0 +1,14 @@
+# Hand-kept rules. The block between the @modfolio/fonts markers is generated
+# by `bun run fonts`; anything outside it is left alone by the generator.
+#
+# Astro emits every file under /_astro/ with a content hash in its name, so a
+# given URL never changes content — cache it for a year and skip revalidation.
+# (Workers Static Assets' default is max-age=0, must-revalidate for everything.)
+/_astro/*
+  Cache-Control: public, max-age=31536000, immutable
+
+# >>> @modfolio/fonts — 생성물. 이 두 표지 사이는 손으로 고치지 않는다.
+# /fonts/* 의 19개 파일이 전부 내용 해시 이름이다 → immutable 이 정직하다.
+/fonts/*
+  Cache-Control: public, max-age=31536000, immutable
+# <<< @modfolio/fonts
