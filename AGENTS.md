@@ -1,7 +1,7 @@
 <!-- MODFOLIO_ADAPTER: 1 -->
 # modfolio-works — agent entry point
 
-Policy source: @modfolio/harness@3.94.3; runtime readiness is separate.
+Policy source: @modfolio/harness@4.1.2; runtime readiness is separate.
 
 # modfolio-works — Modfolio project constitution
 

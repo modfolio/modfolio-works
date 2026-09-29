@@ -32,6 +32,10 @@
 			"Bash(bun run debrief:*)",
 			"Bash(bun run handoff)",
 			"Bash(bun run handoff:*)",
+			"Bash(bun run review)",
+			"Bash(bun run review:*)",
+			"Bash(bun run ai)",
+			"Bash(bun run ai:*)",
 			"Bash(bun run test:*)",
 			"Bash(bun run lint)",
 			"Bash(bun run lint:*)",
@@ -138,6 +142,14 @@
 					{
 						"type": "command",
 						"command": "bun run \"$CLAUDE_PROJECT_DIR/node_modules/@modfolio/harness/scripts/hooks/session-start-compact-resume.ts\""
+					}
+				]
+			},
+			{
+				"hooks": [
+					{
+						"type": "command",
+						"command": "bun run \"$CLAUDE_PROJECT_DIR/node_modules/@modfolio/harness/scripts/hooks/session-start-gh-token.ts\""
 					}
 				]
 			}
