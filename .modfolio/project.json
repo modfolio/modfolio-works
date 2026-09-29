@@ -40,5 +40,25 @@
 		"writer": "task-workspace",
 		"integration": "repository"
 	},
-	"enrollment": "configured"
+	"enrollment": "configured",
+	"review": {
+		"generatedOutputs": [
+			{
+				"prefix": "apps/landing/public/fonts/",
+				"check": "cd apps/landing && bun x modfolio-fonts headers public --require-immutable (파일명 해시 = 내용 해시 대조 · exit 0) — 생성은 bun run fonts(@modfolio/fonts · 소스 폰트는 오너 기계)"
+			},
+			{
+				"prefix": "apps/app/public/fonts/",
+				"check": "cd apps/app && bun x modfolio-fonts headers public --require-immutable (파일명 해시 = 내용 해시 대조 · exit 0) — 생성은 bun run fonts(@modfolio/fonts · 소스 폰트는 오너 기계)"
+			},
+			{
+				"prefix": "apps/landing/.fonts/",
+				"check": "@modfolio/fonts 생성 매니페스트(세대·해시 목록) — bun run fonts 재실행 시 public/fonts 와 일치해야 한다(headers --require-immutable 이 그 폴더를 잰다)"
+			},
+			{
+				"prefix": "apps/app/.fonts/",
+				"check": "@modfolio/fonts 생성 매니페스트(세대·해시 목록) — bun run fonts 재실행 시 public/fonts 와 일치해야 한다(headers --require-immutable 이 그 폴더를 잰다)"
+			}
+		]
+	}
 }
