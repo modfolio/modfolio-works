@@ -2,7 +2,7 @@
 	"schemaVersion": 1,
 	"repo": "modfolio-works",
 	"constitution": "MODFOLIO.md",
-	"policyDigest": "b8b174edd6572cef82822f96d153d9f2f6a8fc16d69c547ac43e6461d1435b11",
+	"policyDigest": "5638e9c3d9f1cfbc4652981c25c36da9a6fe1a456ae5ef30abf4ac3d1b322520",
 	"gates": {
 		"quick": "gate:quick",
 		"full": "gate:full",
@@ -18,7 +18,7 @@
 		"owner": "modfolio-ecosystem",
 		"policy": ".modfolio/ai-routing.json",
 		"canonicalPolicy": "config/ai-routing.json",
-		"digest": "0cddfcfdc730b36b3d8d7347322549b55017d6c9d9b313817baefffaa2be0eb0",
+		"digest": "ca64efb4764ba32dac2c8e02a393487cf33009cace70bbf73c78ea41bdd839c2",
 		"digestEncoding": "sha256-json-stringify",
 		"enforcedByManagedExecutor": false
 	},

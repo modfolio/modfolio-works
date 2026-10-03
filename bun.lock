@@ -10,7 +10,7 @@
       },
       "devDependencies": {
         "@biomejs/biome": "^2.5.12",
-        "@modfolio/harness": "^4.1.2",
+        "@modfolio/harness": "^4.2.0",
         "typescript": "^6.0.3",
         "wrangler": "^4.131.2",
       },
@@ -302,7 +302,7 @@
 
     "@modfolio/fonts": ["@modfolio/fonts@0.1.0", "https://pkg.modfolio.io/api/packages/modfolio/npm/@modfolio/fonts/-/fonts-0.1.0.tgz", { "dependencies": { "fontkit": "^2.0.4", "subset-font": "^2.7.0" }, "bin": { "modfolio-fonts": "dist/bin.js" } }, "sha512-kgSW4uDB6yvZEVrhDmKXHRat1Ji5ZBAbL3aH/ewsu+JYnAQs2rhDyZ/6qzLEQq0o0OnQix0fWn2IgAEMsf8J0w=="],
 
-    "@modfolio/harness": ["@modfolio/harness@4.1.2", "https://pkg.modfolio.io/api/packages/modfolio/npm/@modfolio/harness/-/harness-4.1.2.tgz", { "dependencies": { "@microsoft/microsoft-graph-client": "^3.0.7", "@microsoft/microsoft-graph-types": "^2.43.1", "@modelcontextprotocol/server": "2.0.0", "zod": "^4.6.5" }, "bin": { "modfolio-harness-pull": "scripts/harness-pull.ts", "modfolio-check": "scripts/modfolio/check.ts", "modfolio-migrate-finalize": "scripts/migration/finalize.ts", "modfolio-debrief": "scripts/debrief/cli.ts" } }, "sha512-EYd9G2U+e9xbxKQEl1iXLxCqhpSQXxlRlwAYGh97JukWHKXqEkRfjHnOuiBoVV71U28/g0U2da3cA61Qs6TlPw=="],
+    "@modfolio/harness": ["@modfolio/harness@4.2.0", "https://pkg.modfolio.io/api/packages/modfolio/npm/@modfolio/harness/-/harness-4.2.0.tgz", { "dependencies": { "@microsoft/microsoft-graph-client": "^3.0.7", "@microsoft/microsoft-graph-types": "^2.43.1", "@modelcontextprotocol/server": "2.0.0", "zod": "^4.6.5" }, "bin": { "modfolio-harness-pull": "scripts/harness-pull.ts", "modfolio-check": "scripts/modfolio/check.ts", "modfolio-migrate-finalize": "scripts/migration/finalize.ts", "modfolio-debrief": "scripts/debrief/cli.ts" } }, "sha512-ES06VbKrp0H6lwtzYSK2SApfjSmwfi0VfUvt4dN0My8UaOkcpO+P4ZHCNDhOuOOLwexHh9zMNuBu73Dl8X3X3A=="],
 
     "@napi-rs/wasm-runtime": ["@napi-rs/wasm-runtime@1.2.3", "", { "dependencies": { "@tybys/wasm-util": "^0.10.3" }, "peerDependencies": { "@emnapi/core": "^1.7.1 || ^2.0.0-alpha.4", "@emnapi/runtime": "^1.7.1 || ^2.0.0-alpha.4" } }, "sha512-UMduMbqO5s5zF2NkNacMT/yK5Y5QiKvWr2+50bzIIxFDwVJ2h49b+oyjaCGPhJxd2/gC2x39EHv/gHVuu36x2Q=="],
 
